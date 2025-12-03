@@ -1,0 +1,944 @@
+/* ============================================================
+   style.css 
+   Créatrice : ELFADILI Amal
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a2e;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* ============================================================
+   ÉCRAN D'UPLOAD
+   ============================================================ */
+
+.upload-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #8f5d02 0%, #08023d 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.upload-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 900px;
+    width: 90%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-upload {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logos-upload {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.logo-upload-img {
+    height: 30px;
+    object-fit: contain;
+}
+
+.header-upload h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.header-upload p {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.upload-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.upload-section {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    transition: all 0.3s;
+}
+
+.upload-section:hover {
+    border-color: #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.upload-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.upload-section h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.upload-section p {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 15px;
+}
+
+.upload-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.upload-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+
+.upload-btn input {
+    display: none;
+}
+
+.status {
+    margin-top: 10px;
+    font-size: 12px;
+    min-height: 20px;
+}
+
+.status.success {
+    color: #4CAF50;
+}
+
+.status.error {
+    color: #f44336;
+}
+
+.generate-btn {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #2196F3, #1976D2);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.generate-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+}
+
+.generate-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   INTERFACE PRINCIPALE
+   ============================================================ */
+
+.container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 320px;
+    background: linear-gradient(135deg, #8f5d02 0%, #08023d 100%);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    overflow-y: auto;
+}
+
+.header h1 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.logos-container {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.partner-logo {
+    height: 40px;
+    object-fit: contain;
+}
+
+.minimap-container {
+    margin-bottom: 20px;
+}
+
+.minimap-container h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+#minimap {
+    height: 45vh;  /* 45% de la hauteur de l'écran */
+    min-height: 300px;
+    max-height: 500px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fullscreen-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.fullscreen-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.stations-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.stations-list h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+#stations-container {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.station-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.station-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.station-item.active {
+    background: rgba(33, 150, 243, 0.3);
+    border-left: 3px solid #2196F3;
+}
+
+.station-id {
+    background: #2196F3;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.station-name {
+    flex: 1;
+    font-size: 13px;
+}
+
+.station-count {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.reload-btn {
+    margin-top: 15px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.reload-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Main Viewer */
+.main-viewer {
+    flex: 1;
+    position: relative;
+    background: #000;
+}
+
+.panorama-view {
+    width: 100%;
+    height: 100%;
+}
+
+.pointcloud-view {
+    width: 100%;
+    height: 100%;
+}
+
+#pointcloud-canvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* View Toggle */
+.view-toggle {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 5px;
+    border-radius: 10px;
+    z-index: 100;
+}
+
+.toggle-btn {
+    padding: 8px 20px;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.toggle-btn.active {
+    background: #1f024d;
+}
+
+.toggle-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Panorama Controls */
+.panorama-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    border-radius: 10px;
+    z-index: 100;
+    min-width: 200px;
+}
+
+.panorama-controls h4 {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.panorama-info {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.control-button {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.2s;
+}
+
+.control-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================================
+   PANNEAU DE MESURE - STYLES COMPLETS
+   ============================================================ */
+
+.measure-panel {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    overflow: hidden;
+    color: #333;
+}
+
+.measure-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+    background: linear-gradient(135deg, #1f024d, #1f024d);
+    color: white;
+}
+
+.measure-header h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.measure-collapse {
+    background: rgba(23, 1, 75, 0.2);
+    border: none;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.measure-collapse:hover {
+    background: rgba(23, 1, 75, 0.2);
+}
+
+.measure-content {
+    padding: 12px;
+}
+
+/* Indicateur nuage de points */
+.pointcloud-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 11px;
+}
+
+.pointcloud-indicator.loaded {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.pointcloud-indicator.not-loaded {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.indicator-icon {
+    font-size: 16px;
+}
+
+/* Boutons d'outils de mesure */
+.measure-tools {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.measure-btn {
+    flex: 1;
+    padding: 10px 8px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.measure-btn:hover {
+    border-color: #160447;
+    background: #f5f9ff;
+}
+
+.measure-btn.active {
+    border-color: #160447;
+    background: #e3f2fd;
+    color: #160447;
+}
+
+.measure-btn.clear-btn {
+    flex: 0.7;
+    border-color: #ffcdd2;
+    color: #c62828;
+}
+
+.measure-btn.clear-btn:hover {
+    background: #ffebee;
+    border-color: #ef5350;
+}
+
+/* Type de distance */
+.distance-type {
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.distance-type label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 4px 0;
+}
+
+.distance-type input[type="radio"] {
+    accent-color: #1f024d;
+}
+
+/* Résultats des mesures */
+.measure-results {
+    background: #fafafa;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    min-height: 80px;
+}
+
+.measure-results.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.coord-result, .distance-result {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.coord-result h5, .distance-result h5 {
+    margin: 0 0 10px 0;
+    font-size: 13px;
+    color: #333;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.measure-warning {
+    background: #fff3e0;
+    color: #e65100;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.measure-success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.coord-table {
+    width: 100%;
+    font-size: 12px;
+    border-collapse: collapse;
+}
+
+.coord-table td {
+    padding: 4px 0;
+}
+
+.coord-table td:first-child {
+    color: #666;
+    width: 40%;
+}
+
+.coord-table td:last-child {
+    text-align: right;
+    font-family: 'Monaco', 'Consolas', monospace;
+}
+
+.coord-table tr.highlight {
+    background: #e3f2fd;
+}
+
+.coord-table tr.highlight td {
+    padding: 6px 4px;
+    border-radius: 4px;
+}
+
+.coord-extra {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #e0e0e0;
+    color: #888;
+}
+
+/* Section des points mesurés */
+.points-section {
+    margin-bottom: 12px;
+}
+
+.points-list {
+    max-height: 120px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+}
+
+.point-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 11px;
+}
+
+.point-item:last-child {
+    border-bottom: none;
+}
+
+.point-label {
+    background: #2196F3;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 10px;
+    margin-right: 10px;
+    white-space: nowrap;
+}
+
+.point-coords {
+    flex: 1;
+    font-family: 'Monaco', 'Consolas', monospace;
+    line-height: 1.4;
+    color: #444;
+}
+
+.point-delete {
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+.point-delete:hover {
+    color: #f44336;
+}
+
+/* Bouton export */
+.export-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.export-btn:hover {
+    background: #43A047;
+}
+
+/* Info système de coordonnées */
+.coord-info {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+/* ============================================================
+   MODALE CARTE PLEIN ÉCRAN
+   ============================================================ */
+
+.map-modal {
+    position: fixed;
+    top: 0;
+    right: 10;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-modal-content {
+    width: 90%;
+    height: 90%;
+    bottom: 50;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+#fullscreen-map {
+    width: 100%;
+    height: 100%;
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(150, 2, 2, 0.95);
+    color: #fcfbfb;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10000;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.close-modal-btn:hover {
+    background: #ff4444;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* ============================================================
+   LOADING INDICATOR
+   ============================================================ */
+
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 20000;
+    color: white;
+    font-size: 18px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #2196F3;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   CURSEUR POUR MODE MESURE
+   ============================================================ */
+
+#panorama {
+    cursor: grab;
+}
+
+#panorama:active {
+    cursor: grabbing;
+}
+
+#panorama.measuring-mode {
+    cursor: crosshair !important;
+}
+
+/* ============================================================
+   SCROLLBAR PERSONNALISÉE
+   ============================================================ */
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.points-list::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+
+.points-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+}
+
+.points-list::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN
+   ============================================================ */
+
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 280px;
+    }
+    
+    .measure-panel {
+        width: 280px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: 40vh;
+        order: 2;
+    }
+    
+    .main-viewer {
+        height: 60vh;
+        order: 1;
+    }
+    
+    .measure-panel {
+        width: calc(100% - 40px);
+        left: 20px;
+        right: 20px;
+        bottom: auto;
+        top: 70px;
+    }
+    
+    .panorama-controls {
+        left: 10px;
+        bottom: 10px;
+        min-width: 150px;
+        padding: 10px;
+    }
+    
+    .upload-sections {
+        grid-template-columns: 1fr;
+    }
+    
+    .upload-container {
+        padding: 20px;
+    }
+    
+    .header-upload h1 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .measure-tools {
+        flex-wrap: wrap;
+    }
+    
+    .measure-btn {
+        flex: 1 1 45%;
+    }
+    
+    .measure-btn.clear-btn {
+        flex: 1 1 100%;
+    }
+    
+    .logos-upload {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .logo-upload-img {
+        height: 50px;
+    }
+}
